@@ -48,5 +48,18 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('otp-per-ip', function (Request $request) {
             return Limit::perHour(10)->by('otp-ip:'.$request->ip());
         });
+
+        // Password guessing: 5 tries a minute per account and address, 20 per
+        // address. The address is part of the account key so that nobody can
+        // lock someone else out just by knowing their phone number.
+        RateLimiter::for('login', function (Request $request) {
+            $phone = $request->input('phone');
+            $phone = is_string($phone) ? (PhoneNumber::normalize($phone) ?? $phone) : '';
+
+            return [
+                Limit::perMinute(5)->by('login:'.sha1($phone).'|'.$request->ip()),
+                Limit::perMinute(20)->by('login-ip:'.$request->ip()),
+            ];
+        });
     }
 }

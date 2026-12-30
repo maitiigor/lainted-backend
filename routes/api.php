@@ -32,7 +32,7 @@ Route::prefix('v1')->group(function () {
         Route::post('otp/request', [AuthController::class, 'requestOtp'])
             ->middleware(['throttle:otp-per-phone', 'throttle:otp-per-ip']);
         Route::post('otp/verify', [AuthController::class, 'verifyOtp']);
-        Route::post('login', [AuthController::class, 'login'])->middleware('throttle:20,1');
+        Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 
         Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'logout']);
     });
