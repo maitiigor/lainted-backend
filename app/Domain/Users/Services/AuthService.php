@@ -34,7 +34,13 @@ class AuthService
             ->update(['expires_at' => now()]);
 
         $code = (string) random_int(10 ** (self::OTP_LENGTH - 1), (10 ** self::OTP_LENGTH) - 1);
-        \Log::info($code);
+
+        // Testing only, until SMS works: anyone who can read the log can log
+        // in as this phone number. Remove OTP_LOG_CODES from .env at launch.
+        if (config('services.termii.log_codes')) {
+            Log::info("Lainted test OTP for {$phone}: {$code}");
+        }
+
         Otp::create([
             'phone' => $phone,
             'code' => Hash::make($code),

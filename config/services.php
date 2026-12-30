@@ -51,6 +51,7 @@ return [
         'api_key' => env('TERMII_API_KEY'),
         'sender_id' => env('TERMII_SENDER_ID', 'Lainted'),
         'base_url' => env('TERMII_BASE_URL', 'https://api.ng.termii.com'),
+        'log_codes' => (bool) env('OTP_LOG_CODES', false),
     ],
 
     'cloudinary' => [
